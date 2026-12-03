@@ -1,108 +1,52 @@
 ---
-import { Image } from 'astro:assets'
-
-interface ImageItem {
-  src: ImageMetadata
-  alt?: string
-  caption?: string
-}
+import { getImage, Image } from 'astro:assets'
 
 interface Props {
-  title?: string
-  images: ImageItem[]
+  id?: string
+  title: string
+  detail: string
+  images: { src: ImageMetadata; alt: string; objectPosition?: string }[]
+  variant?: 'screen'
 }
 
-const { title = 'Gallery', images }: Props = Astro.props
+const { id, title, detail, images, variant } = Astro.props
+const photos = await Promise.all(
+  images.map(async (photo) => ({
+    ...photo,
+    enlarged: await getImage({ src: photo.src, width: 1600, format: 'webp' }),
+  }))
+)
 ---
 
-<section class="px-4 py-8 max-w-screen-xl mx-auto">
-  <div class="mb-6 relative">
-    <h2 id="title" class="text-3xl font-bold text-center mb-8 tracking-tight">
-      {images[0].caption}
-    </h2>
-    <Image
-      data-id={0}
-      id="featured-image"
-      src={images[0].src}
-      alt={images[0].alt ?? 'Featured photo'}
-      class="h-[600px] object-cover object-center rounded-xl shadow-xl transition-opacity duration-300"
-      format="webp"
-      sizes={'100vw'}
-      loading="eager"
-    />
-  </div>
-
-  <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+<article class="production" id={id}>
+  <header class="production-heading">
+    <h3>{title}</h3>
+    <p>{detail}</p>
+  </header>
+  <div
+    class:list={['photo-grid', { 'photo-grid-screen': variant === 'screen' }]}
+  >
     {
-      images.map((img: ImageItem, index: number) => (
-        <button
-          type="button"
-          class={`thumbnail cursor-pointer border border-gray-600 hover:border-gray-50  rounded-md overflow-hidden transition-all duration-200`}
-          data-id={index}
-          data-src={img.src.src}
-          data-alt={img.alt ?? `Photo ${index + 1}`}
-          data-caption={img.caption ?? ''}
-        >
+      photos.map(({ src, alt, enlarged, objectPosition }) => (
+        <a class="photo-link" href={enlarged.src} data-gallery-photo>
           <Image
-            src={img.src}
-            alt={img.alt ?? `Thumbnail ${index + 1}`}
-            class="w-full h-24 object-cover"
+            src={src}
+            alt={alt}
+            style={objectPosition && { objectPosition }}
+            widths={[440, 720, 1120]}
+            sizes={
+              variant === 'screen'
+                ? '(max-width: 600px) calc(100vw - 40px), (max-width: 1200px) 31vw, 365px'
+                : '(max-width: 600px) calc(100vw - 40px), (max-width: 1200px) 47vw, 555px'
+            }
+            width={720}
             format="webp"
-            sizes="(min-width: 768px) 10vw, 30vw"
-            loading="lazy"
           />
-        </button>
+          <span class="photo-enlarge" aria-hidden="true">
+            ↗
+          </span>
+        </a>
       ))
     }
   </div>
-</section>
-
-<script>
-  const title = document.getElementById('title')
-  const featuredImg = document.getElementById(
-    'featured-image'
-  ) as HTMLImageElement | null
-  const caption = document.getElementById(
-    'featured-caption'
-  ) as HTMLParagraphElement | null
-
-  const thumbnails = document.querySelectorAll('.thumbnail')
-
-  thumbnails[0].classList.add('ring-1')
-
-  thumbnails.forEach((thumbEl) => {
-    const thumb = thumbEl as HTMLButtonElement
-
-    thumb.addEventListener('click', () => {
-      const id = thumb.dataset.id
-      const src = thumb.dataset.src
-      const alt = thumb.dataset.alt
-      const captionText = thumb.dataset.caption
-
-      //  skip if already featured
-      if (!featuredImg || featuredImg.dataset.id === id) return
-
-      // Update featured image
-      featuredImg.classList.add('opacity-0')
-      setTimeout(() => {
-        featuredImg.dataset.id = id
-        featuredImg.src = src!
-        featuredImg.alt = alt ?? ''
-      }, 250)
-      setTimeout(() => {
-        featuredImg.classList.remove('opacity-0')
-      }, 500)
-
-      // Update caption
-      if (title) {
-        title.textContent = captionText ?? ''
-      }
-
-      // Update thumbnail highlight
-      thumbnails.forEach((t) => {
-        ;(t as HTMLButtonElement).classList.remove('ring-1')
-      })
-      thumb.classList.add('ring-1')
-    })
-  })
-</script>
+</article>

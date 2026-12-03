@@ -1,52 +1,34 @@
 ---
-// Types
 export interface ResumeItem {
+  production: string
   role?: string
-  production?: string
-  company?: string
+  company: string
+  director?: string
 }
 
 interface Props {
   title: string
+  id: string
   items: ResumeItem[]
 }
 
-const { title, items } = Astro.props
+const { title, id, items } = Astro.props
 ---
 
-<section class="mb-8">
-  <h2
-    class="text-lg font-semibold mb-3 border-b border-neutral-300 pb-1 tracking-wide uppercase"
-  >
-    {title}
-  </h2>
-  <ul class="space-y-2">
+<section class="resume-section" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <ul class="resume-entries" role="list">
     {
-      (title.includes('WORKSHOPS') || title.includes('THEATRE')) &&
-        items.map((item) => (
-          <li class="grid grid-cols-1 sm:grid-cols-3 gap-2 md:gap-4 text-sm">
-            <div class="truncate">{item.production}</div>
-            <div class="truncate">{item.role ?? ''}</div>
-            <div class="truncate">{item.company ?? ''}</div>
-          </li>
-        ))
-    }
-    {
-      title.includes('TRAINING') &&
-        items.map((item) => (
-          <li class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4 text-sm">
-            <div class="truncate">{item.production}</div>
-            <div class="truncate">{item.company ?? ''}</div>
-          </li>
-        ))
-    }
-    {
-      title.includes('SKILLS') &&
-        items.map((item) => (
-          <li class="text-sm">
-            <div>{item.role}</div>
-          </li>
-        ))
+      items.map(({ production, role, company, director }) => (
+        <li class:list={['resume-entry', { 'resume-entry-with-role': role }]}>
+          <strong>{production}</strong>
+          {role && <span>{role}</span>}
+          <span class="resume-company">
+            {company}
+            {director && <span class="resume-director">{director}</span>}
+          </span>
+        </li>
+      ))
     }
   </ul>
 </section>

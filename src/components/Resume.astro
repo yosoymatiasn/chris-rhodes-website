@@ -1,49 +1,58 @@
 ---
 import ResumeSection, { type ResumeItem } from './ResumeSection.astro'
+import { representation } from '../data/contact'
+import { screenCredit } from '../data/work'
+
+const film = [screenCredit]
 
 const theatre: ResumeItem[] = [
   {
-    production: 'THE PIN-UP GIRLS',
+    production: 'The Pin-Up Girls',
     role: 'Joel',
-    company: 'Playhouse on Park / Darlene Zoller',
+    company: 'Playhouse on Park',
+    director: 'Darlene Zoller',
   },
   {
-    production: 'BANDSTAND',
+    production: 'Bandstand',
     role: 'Wayne Wright',
-    company: 'Playhouse on Park / Sean Harris',
+    company: 'Playhouse on Park',
+    director: 'Sean Harris',
   },
   {
-    production: 'BANDSTAND',
+    production: 'Bandstand',
     role: 'Wayne Wright',
-    company: 'Summer Lyric Theatre / Diane Lala',
+    company: 'Summer Lyric Theatre',
+    director: 'Diane Lala',
   },
   {
-    production: 'BANDSTAND',
-    role: 'Ensemble / Wayne Wright US',
-    company: 'Texas A&M / Laura Avery',
+    production: 'Bandstand',
+    role: 'Ensemble / Wayne Wright (u/s)',
+    company: 'The Phoenix Theatre Company',
   },
   {
-    production: 'CABARET TOUR',
-    role: 'Victor / Trombone / Cliff US',
+    production: 'Cabaret Tour',
+    role: 'Victor / Trombone / Cliff (u/s)',
     company: 'B.T. McNicholl / Patrick Vaccariello',
   },
   {
-    production: 'ONE MINUTE PLAY FEST.',
+    production: 'One Minute Play Fest.',
     role: 'Ensemble',
     company: 'Nathaniel P. Claridad',
   },
   {
-    production: 'CARNIVAL',
+    production: 'Carnival',
     role: 'Angelo / Ensemble',
-    company: 'Summer Stock Austin / Scott Thompson',
+    company: 'Summer Stock Austin',
+    director: 'Scott Thompson',
   },
   {
-    production: 'THE ADDAMS FAMILY',
+    production: 'The Addams Family',
     role: 'Lurch',
-    company: 'Summer Stock Austin / Scott Thompson',
+    company: 'Summer Stock Austin',
+    director: 'Scott Thompson',
   },
   {
-    production: 'DOG SEES GOD',
+    production: 'Dog Sees God',
     role: 'CB',
     company: 'Flexible Grey Theatre Company',
   },
@@ -51,17 +60,17 @@ const theatre: ResumeItem[] = [
 
 const workshops: ResumeItem[] = [
   {
-    production: 'CRUMBS OF JOY',
+    production: 'Crumbs of Joy',
     role: 'Sergio',
-    company: 'In Scena! Italian Theatre Festival NY',
+    company: 'In Scena! Italian Theater Festival NY',
   },
   {
-    production: 'TWELFTH NIGHT',
+    production: 'Twelfth Night',
     role: 'Duke Orsino',
     company: 'The New York Shakespeare Exchange',
   },
   {
-    production: 'LADY CAPULET',
+    production: 'Lady Capulet',
     role: 'Stage Directions',
     company: '29th St. Playwright Collective',
   },
@@ -69,8 +78,8 @@ const workshops: ResumeItem[] = [
 
 const training: ResumeItem[] = [
   {
-    production: 'Specialization in Acting and Directing',
-    company: 'Texas A&M University, BA Theatre Arts',
+    production: 'Texas A&M University, BA Theatre Arts',
+    company: 'Specialization in Acting and Directing / Amy Guerin',
   },
   { production: 'Basic Stage Combat', company: 'Burton Tudesco' },
   { production: 'Vocal Coaching', company: 'Tyler Knauf' },
@@ -80,42 +89,48 @@ const training: ResumeItem[] = [
   },
 ]
 
-const skills: ResumeItem[] = [
-  {
-    role: 'Musician (Trombone, Guitar), Whistling, Fake Flatulence, Gold, Passport',
-  },
+const skills = [
+  'Trombone',
+  'Guitar',
+  'Whistling',
+  'Fake flatulence',
+  'Golf',
+  'Passport',
 ]
 ---
 
-<div class="relative max-w-2xl mx-auto px-6 py-10">
-  <a
-    href="/resume.pdf"
-    download
-    class="absolute top-2 sm:top-4 right-4 z-40 flex items-center gap-1 px-2 py-1 text-xs font-medium text-white bg-neutral-900 rounded shadow hover:bg-neutral-700 transition"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      class="w-3.5 h-3.5"
+<article class="resume">
+  <header class="page-intro resume-intro">
+    <div>
+      <p class="eyebrow resume-label">Résumé</p>
+      <h1>Christopher Rhodes</h1>
+      <p class="resume-location">New York City · AEA</p>
+      <p class="resume-contact">
+        {representation.management} · {representation.name}<br />
+        <a href={`mailto:${representation.email}`}>{representation.email}</a>
+      </p>
+    </div>
+    <a
+      class="button resume-download"
+      href="/resume.pdf"
+      download="Christopher-Rhodes-Resume.pdf"
     >
-      <path d="M13 10V3H7v7H4l6 6 6-6h-3zM4 18h12v-2H4v2z"></path>
-    </svg>
-    Resume
-  </a>
-
-  <header class="text-center mb-8">
-    <h1 class="text-3xl font-bold tracking-tight">Christopher Rhodes · AEA</h1>
-    <!-- <p class="mt-2 text-sm">
-            Height: 5'7" · Hair: Brown · Eyes: Green · Voice: Alto
-        </p> -->
-    <p class="mt-1 text-sm">
-      Brilliant Talent Management | Julia Schell | julia@brilliant-talent.com
-    </p>
+      Download PDF <span aria-hidden="true">↓</span>
+    </a>
   </header>
 
-  <ResumeSection title="THEATRE" items={theatre} />
-  <ResumeSection title="WORKSHOPS / READINGS / OTHER" items={workshops} />
-  <ResumeSection title="TRAINING" items={training} />
-  <ResumeSection title="SPECIAL SKILLS" items={skills} />
-</div>
+  <ResumeSection title="TV / Film" id="tv-film" items={film} />
+  <ResumeSection title="Theatre" id="theatre" items={theatre} />
+  <ResumeSection
+    title="Workshops & readings"
+    id="workshops"
+    items={workshops}
+  />
+  <ResumeSection title="Training" id="training" items={training} />
+  <section class="resume-section" aria-labelledby="skills">
+    <h2 id="skills">Special skills</h2>
+    <ul class="resume-skills" role="list">
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+  </section>
+</article>

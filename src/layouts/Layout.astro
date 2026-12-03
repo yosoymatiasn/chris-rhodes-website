@@ -1,31 +1,81 @@
 ---
+import { getImage } from 'astro:assets'
+import headshot from '../assets/headshot.jpg'
+import { instagramUrl } from '../data/contact'
 import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Christopher Rhodes | Actor & Musician',
+  description = 'Christopher Rhodes is a New York City actor and musician. Explore his screen and stage work, résumé, and representation.',
+} = Astro.props
+
+const favicon = await getImage({ src: headshot, width: 96, format: 'png' })
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/'
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Christopher Rhodes | Actor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <title>{title}</title>
   </head>
   <body>
-    <header class="w-full h-23 grid items-center">
-      <div class="max-w-4xl mx-auto flex items-center justify-end">
-        <!-- Navigation -->
-        <nav class="space-x-4 font-medium">
-          <a href="/" class="hover: transition">Home</a>
-          <a href="/resume" class="hover: transition">Resume</a>
-          <a href="/gallery" class="hover: transition">Gallery</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="wordmark"
+          href="/"
+          aria-current={currentPath === '/' ? 'page' : undefined}
+        >
+          Christopher Rhodes
+        </a>
+        <nav aria-label="Main navigation">
+          <a
+            href="/gallery/"
+            aria-current={currentPath === '/gallery' ? 'page' : undefined}
+            >Work</a
+          >
+          <a
+            href="/resume/"
+            aria-current={currentPath === '/resume' ? 'page' : undefined}
+            >Résumé</a
+          >
+          <a
+            href="/contact/"
+            aria-current={currentPath === '/contact' ? 'page' : undefined}
+            >Contact</a
+          >
         </nav>
       </div>
     </header>
-    <main class="max-w-4xl mx-auto"><slot /></main></body
-  >
-  <footer class="pt-30 pb-10">
-    <p class="text-center text-gray-400">
-      &copy; {new Date().getFullYear()} Christopher Rhodes
-    </p>
-  </footer>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="footer-name" href="/">Christopher Rhodes</a>
+          <p>Actor &amp; musician · New York City</p>
+        </div>
+        <nav aria-label="Footer">
+          <a class="text-link" href="/contact/"
+            >Casting &amp; booking <span aria-hidden="true">→</span></a
+          >
+          <a class="text-link" href={instagramUrl}
+            >Instagram <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>

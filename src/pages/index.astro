@@ -1,39 +1,141 @@
 ---
 import { Image } from 'astro:assets'
 import headshot from '../assets/headshot.jpg'
+import { screenCredit, screenWork, stageWork } from '../data/work'
 import Layout from '../layouts/Layout.astro'
-import { Picture } from 'astro:assets'
 
-const navLinks = [
-  { name: 'Résumé', href: '/resume' },
-  { name: 'Media', href: '/media' },
+const featuredWork = [
+  {
+    label: 'On screen',
+    href: '/gallery/#on-screen',
+    title: screenWork.title,
+    image: screenWork.images[0],
+    detail: screenWork.detail,
+  },
+  {
+    label: 'On stage',
+    href: '/gallery/#on-stage',
+    title: stageWork[0].title,
+    image: stageWork[0].images[1],
+    detail: stageWork[0].detail,
+  },
+  {
+    label: 'On stage',
+    href: '/gallery/#' + stageWork[1].id,
+    title: stageWork[1].title,
+    image: stageWork[1].images[0],
+    detail: stageWork[1].detail,
+  },
+]
+const selectedCredits = [
+  {
+    title: screenCredit.production,
+    role: screenCredit.role,
+    company: 'AMC / Shudder',
+  },
+  {
+    title: stageWork[0].title,
+    role: stageWork[0].detail,
+    company: 'Playhouse on Park',
+  },
+  {
+    title: 'Cabaret Tour',
+    role: 'Victor / Trombone / Cliff (u/s)',
+    company: 'B.T. McNicholl / Patrick Vaccariello',
+  },
+  {
+    title: 'Dog Sees God',
+    role: 'CB',
+    company: 'Flexible Grey Theatre Company',
+  },
 ]
 ---
 
 <Layout>
-  <!-- Hero Banner -->
-  <section class="">
-    <div class="h-[72vh] overflow-hidden absolute left-0">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-image">
       <Image
+        class="hero-portrait"
         src={headshot}
-        alt="Christopher Rhodes Headshot"
-        class="object-cover object-center h-full"
-        loading={'eager'}
-        layout="full-width"
+        alt="Headshot of Christopher Rhodes"
+        widths={[640, 960, 1280, 1600, 1920, 2400, 2880]}
+        sizes="(max-width: 720px) max(100vw, clamp(576px, 99svh, 888px)), (max-width: 1100px) max(100vw, 78rem), min(100vw, 120rem)"
+        width={1600}
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
       />
-
-      <div
-        class="absolute bottom-10 w-full flex flex-col items-center justify-center text-center px-4"
-      >
-        <h1
-          class="text-4xl md:text-6xl font-bold tracking-tight uppercase drop-shadow-lg"
-        >
-          Christopher Rhodes
-        </h1>
-        <p class="mt-2 text-sm md:text-base text-neutral-300 tracking-wide">
-          Actor · Musician
+    </div>
+    <div class="wrap hero-caption">
+      <div>
+        <h1 id="name">Christopher Rhodes</h1>
+        <p class="hero-details">
+          <span class="hero-role">Actor &amp; musician</span>
+          <span class="hero-location">New York City · AEA</span>
         </p>
       </div>
+      <a class="button" href="/gallery/"
+        >View work <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+
+  <section class="featured" aria-labelledby="featured-heading">
+    <div class="wrap">
+      <h2 id="featured-heading">Selected work</h2>
+      <div class="featured-grid">
+        {
+          featuredWork.map(({ label, href, title, image, detail }) => (
+            <a class="work-card" href={href}>
+              <div
+                class:list={[
+                  'work-card-image',
+                  { 'work-card-image-screen': label === 'On screen' },
+                ]}
+              >
+                <Image
+                  src={image.src}
+                  alt=""
+                  widths={[420, 720, 1120]}
+                  sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 800px) 47vw, 410px"
+                  width={720}
+                  format="webp"
+                />
+              </div>
+              <div class="work-card-copy">
+                <span class="eyebrow">{label}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+                <span class="card-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-credits" aria-labelledby="credits-heading">
+    <div class="wrap home-credits-inner">
+      <header>
+        <h2 id="credits-heading">Credits</h2>
+        <a class="text-link" href="/resume/"
+          >Full résumé <span aria-hidden="true">↗</span></a
+        >
+      </header>
+      <ul class="credit-list" role="list">
+        {
+          selectedCredits.map(({ title, role, company }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{role}</p>
+              <p>{company}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Layout>

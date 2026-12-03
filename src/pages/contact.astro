@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets'
+import { representation } from '../data/contact'
+import { stageWork } from '../data/work'
+import Layout from '../layouts/Layout.astro'
+
+const { src, alt } = stageWork[0].images[0]
+---
+
+<Layout
+  title="Contact | Christopher Rhodes"
+  description="Contact Julia Schell at Brilliant Talent Management for casting and booking inquiries for Christopher Rhodes."
+>
+  <section class="contact-page" aria-labelledby="contact-title">
+    <div class="wrap contact-inner">
+      <div class="contact-copy">
+        <header class="page-intro">
+          <h1 id="contact-title">Contact</h1>
+        </header>
+        <section class="contact-representation" aria-labelledby="booking-title">
+          <h2 id="booking-title" class="eyebrow">Casting &amp; booking</h2>
+          <address>
+            <p class="contact-name">{representation.name}</p>
+            <p>{representation.management}</p>
+            <a class="text-link" href={`mailto:${representation.email}`}>
+              {representation.email}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </address>
+        </section>
+      </div>
+      <figure class="contact-photo">
+        <Image
+          src={src}
+          alt={alt}
+          widths={[400, 720, 1080, 1440]}
+          sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1376px) 52vw, 660px"
+          width={1080}
+          format="webp"
+          loading="eager"
+        />
+        <figcaption>{stageWork[0].title}</figcaption>
+      </figure>
+    </div>
+  </section>
+</Layout>
