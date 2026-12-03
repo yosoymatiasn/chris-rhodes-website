@@ -53,27 +53,27 @@ const selectedCredits = [
 
 <Layout>
   <section class="hero" aria-labelledby="name">
-    <div class="hero-image">
+    <div class="hero-frame">
       <Image
         class="hero-portrait"
         src={headshot}
         alt="Headshot of Christopher Rhodes"
         widths={[640, 960, 1280, 1600, 1920, 2400, 2880]}
-        sizes="(max-width: 720px) max(100vw, clamp(576px, 99svh, 888px)), (max-width: 1100px) max(100vw, 78rem), min(100vw, 120rem)"
+        sizes="(max-width: 900px) and (orientation: portrait) max(100vw, min(188vw, 114svh)), min(100vw, 120rem, calc((100svh - 4.5rem - 1px) * 1.49837))"
         width={1600}
         format="webp"
         loading="eager"
         fetchpriority="high"
       />
+      <div class="wrap hero-heading">
+        <h1 id="name">Christopher Rhodes</h1>
+      </div>
     </div>
     <div class="wrap hero-caption">
-      <div>
-        <h1 id="name">Christopher Rhodes</h1>
-        <p class="hero-details">
-          <span class="hero-role">Actor &amp; musician</span>
-          <span class="hero-location">New York City · AEA</span>
-        </p>
-      </div>
+      <p class="hero-details">
+        <span class="hero-role">Actor &amp; musician</span>
+        <span class="hero-location">New York City · AEA</span>
+      </p>
       <a class="button" href="/gallery/"
         >View work <span aria-hidden="true">↗</span></a
       >
@@ -88,6 +88,7 @@ const selectedCredits = [
           featuredWork.map(({ label, href, title, image, detail }) => (
             <a class="work-card" href={href}>
               <div
+                data-reveal
                 class:list={[
                   'work-card-image',
                   { 'work-card-image-screen': label === 'On screen' },
@@ -125,7 +126,7 @@ const selectedCredits = [
           >Full résumé <span aria-hidden="true">↗</span></a
         >
       </header>
-      <ul class="credit-list" role="list">
+      <ul class="credit-list" role="list" data-reveal>
         {
           selectedCredits.map(({ title, role, company }) => (
             <li>

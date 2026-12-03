@@ -28,7 +28,12 @@ const photos = await Promise.all(
   >
     {
       photos.map(({ src, alt, enlarged, objectPosition }) => (
-        <a class="photo-link" href={enlarged.src} data-gallery-photo>
+        <a
+          class="photo-link"
+          href={enlarged.src}
+          data-gallery-photo
+          data-reveal
+        >
           <Image
             src={src}
             alt={alt}

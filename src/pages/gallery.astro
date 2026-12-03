@@ -50,6 +50,26 @@ import { screenWork, stageWork } from '../data/work'
 </Layout>
 
 <script>
+  let scrollReset: number
+
+  document
+    .querySelectorAll<HTMLAnchorElement>('.section-nav a[href^="#"]')
+    .forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+          return
+
+        const root = document.documentElement
+        // Let the browser follow the fragment and keep focus and history native.
+        root.classList.add('gallery-scroll')
+        window.clearTimeout(scrollReset)
+        scrollReset = window.setTimeout(
+          () => root.classList.remove('gallery-scroll'),
+          150
+        )
+      })
+    })
+
   const viewer = document.querySelector<HTMLDialogElement>('#photo-viewer')
 
   if (viewer && typeof viewer.showModal === 'function') {

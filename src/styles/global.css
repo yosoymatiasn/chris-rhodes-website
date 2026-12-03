@@ -119,26 +119,53 @@ a {
   text-decoration-color: var(--accent);
 }
 
-.hero-image {
-  background: #1e1e21;
+.hero-frame {
+  /* Fit the original 7360 × 4912 frame below the masthead. */
+  --portrait-width: min(100%, 120rem, calc((100svh - 4.5rem - 1px) * 1.49837));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--portrait-width) minmax(0, 1fr);
 }
 
 .hero-portrait {
+  grid-column: 2;
+  grid-row: 1;
   display: block;
-  width: min(100%, 120rem);
-  height: clamp(30rem, max(calc(100svh - 17rem), 38vw), 48rem);
-  margin-inline: auto;
-  object-fit: cover;
-  object-position: 28% 27%;
+  width: 100%;
+  height: auto;
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  /* The generated backdrop sits outside the original photo. */
+  content: '';
+  grid-row: 1;
+  background-size: 100% 100%;
+}
+
+.hero-frame::before {
+  grid-column: 1;
+  background-image: url('../assets/headshot-backdrop-left.webp');
+}
+
+.hero-frame::after {
+  grid-column: 3;
+  background-image: url('../assets/headshot-backdrop-right.webp');
+}
+
+.hero-heading {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-block-start: clamp(1.5rem, 3.2vw, 3rem);
 }
 
 .hero-caption {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.75rem;
-  padding-block: clamp(1.5rem, 3.2vw, 3rem) clamp(2rem, 4.2vw, 4rem);
+  padding-block: 0.65rem clamp(2rem, 4.2vw, 4rem);
 }
 
 .eyebrow {
@@ -177,7 +204,6 @@ a {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 1.1rem;
-  margin-top: 0.7rem;
 }
 
 .hero-role {
@@ -279,7 +305,6 @@ a {
   height: 100%;
   aspect-ratio: 2 / 1;
   object-fit: cover;
-  transition: transform 0.28s ease;
 }
 
 .work-card-image img {
@@ -290,10 +315,6 @@ a {
   scale: 1.13;
 }
 
-.work-card:hover img,
-.photo-link:hover img {
-  transform: scale(1.025);
-}
 .work-card:hover h3 {
   color: var(--accent);
 }
@@ -679,10 +700,6 @@ main:has(.contact-page) {
   .hero h1 {
     font-size: clamp(2.25rem, 8.75vw, 4.4rem);
   }
-  .hero-portrait {
-    height: clamp(23rem, 61svh, 36rem);
-    object-position: 28% center;
-  }
   .contact-inner {
     grid-template-columns: 1fr;
   }
@@ -731,26 +748,100 @@ main:has(.contact-page) {
   }
 }
 
-@media (min-width: 120rem) {
-  .hero-portrait {
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 6%,
-      #000 94%,
-      transparent
-    );
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .hero-heading {
+    grid-area: auto;
+    position: absolute;
+    inset: 39% 0 auto;
+    translate: 0 -50%;
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    padding: 0;
+  }
+
+  .hero-heading h1 {
+    grid-column: 2;
+    max-inline-size: min-content;
+    font-size: clamp(3.65rem, 6.25vw, 6rem);
+    font-weight: 650;
+    line-height: 0.92;
+  }
+
+  .hero-caption {
+    padding-block: clamp(1.25rem, 2.1vw, 2rem);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero-frame {
+    display: block;
+  }
+
+  .hero-frame::before,
+  .hero-frame::after {
+    content: none;
+  }
+
+  .hero-portrait {
+    width: 100%;
+    /* The frame is at least as tall as the source at this width. */
+    height: clamp(66.75vw, 125vw, 76svh);
+    object-fit: cover;
+    object-position: 28% center;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.gallery-scroll {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+  }
+
+  .is-revealing {
+    animation: reveal-in 340ms ease-out;
+  }
+
+  .photo-viewer[open],
+  .photo-viewer[open]::backdrop {
+    animation: viewer-in 160ms ease-out;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .work-card-image img,
   .photo-link img {
-    transition: none;
+    transition: transform 240ms ease-out;
   }
+
   .work-card:hover img,
   .photo-link:hover img {
-    transform: none;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0.68;
+    translate: 0 8px;
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
   }
 }
 

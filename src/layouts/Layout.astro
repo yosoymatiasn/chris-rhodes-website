@@ -79,3 +79,42 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/'
     </footer>
   </body>
 </html>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+
+  if (motion.matches && 'IntersectionObserver' in window) {
+    // Wait for the initial scroll position so direct links open with content visible.
+    window.addEventListener(
+      'pageshow',
+      () => {
+        const observer = new IntersectionObserver((entries) => {
+          for (const {
+            target,
+            isIntersecting,
+            boundingClientRect,
+          } of entries) {
+            if (!isIntersecting) continue
+
+            observer.unobserve(target)
+            if (
+              motion.matches &&
+              boundingClientRect.top >= 0 &&
+              !target.matches(':focus-within') &&
+              !target.closest('a:focus-visible, :target')
+            ) {
+              target.classList.add('is-revealing')
+            }
+          }
+        })
+
+        document.querySelectorAll('[data-reveal]').forEach((element) => {
+          if (element.getBoundingClientRect().top >= window.innerHeight) {
+            observer.observe(element)
+          }
+        })
+      },
+      { once: true }
+    )
+  }
+</script>
